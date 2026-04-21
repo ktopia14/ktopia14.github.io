@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Barlow+Condensed:wght@300;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #0E0D0B;
+      --ink: #F0EBE1;
+      --rust: #E8825A;
+      --gold: #D4A853;
+      --muted: #6B6560;
+      --border: #2A2724;
+      --paper: #141210;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ─── VIDEO BACKGROUND ─── */
+    #video-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background: #080706;
+    }
+
+    #video-bg iframe {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      /* oversized so it always covers the viewport */
+      width: 177.78vh;  /* 16/9 * 100vh */
+      height: 56.25vw;  /* 9/16 * 100vw */
+      min-width: 100vw;
+      min-height: 100vh;
+      transform: translate(-50%, -50%);
+      border: none;
+      pointer-events: none;
+    }
+
+    /* Dark tint so the content stays readable */
+    #video-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 7, 6, 0.72);
+    }
+
+    body {
+      background-color: transparent;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.6;
+    }
+
+    /* ─── MASTHEAD ─── */
+    .masthead {
+      border-bottom: 2px solid var(--border);
+      padding: 18px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: rgba(8, 7, 6, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 100;
+      animation: slideDown 0.6s ease both;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to   { transform: translateY(0);     opacity: 1; }
+    }
+
+    .masthead-rule {
+      height: 1px;
+      background: var(--border);
+      flex: 1;
+      margin: 0 24px;
+    }
+
+    .masthead-title {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .masthead-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .masthead-year {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      padding: 80px 60px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+
+    .hero-left {
+      border-right: 1px solid var(--border);
+      padding-right: 60px;
+    }
+
+    .hero-kicker {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-kicker::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--rust);
+    }
+
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--rust);
+    }
+
+    .hero-right {
+      padding-left: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 4px;
+    }
+
+    .hero-byline {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--muted);
+      font-style: italic;
+      max-width: 380px;
+      margin-bottom: 28px;
+    }
+
+    .hero-divider {
+      width: 40px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .hero-count {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-count span {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 400;
+      display: block;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    /* ─── SECTION HEADER ─── */
+    .section-head {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 20px;
+      padding: 28px 60px 20px;
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+
+    .section-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section-rule {
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ─── PROJECTS GRID ─── */
+    .projects-grid {
+      padding: 40px 60px 80px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(42, 39, 36, 0.4);
+      animation: fadeUp 0.8s 0.5s ease both;
+    }
+
+    .project-card {
+      background: rgba(14, 13, 11, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #1E1B18;
+      transform: translateY(100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 0;
+    }
+
+    .project-card:hover::after {
+      transform: translateY(0);
+    }
+
+    .project-card > * {
+      position: relative;
+      z-index: 1;
+      transition: color 0.3s ease;
+    }
+
+    .project-card:hover .project-number,
+    .project-card:hover .project-name,
+    .project-card:hover .project-tag,
+    .project-card:hover .project-arrow {
+      color: var(--ink);
+    }
+
+    .project-card:hover .project-tag {
+      border-color: rgba(240,235,225,0.2);
+    }
+
+    .project-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      font-style: italic;
+    }
+
+    .project-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      flex: 1;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .project-tag {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+
+    .project-arrow {
+      font-size: 18px;
+      color: var(--muted);
+      transition: transform 0.2s ease, color 0.3s ease;
+    }
+
+    .project-card:hover .project-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    /* Large featured card */
+    .project-card.featured {
+      grid-column: span 2;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 40px;
+    }
+
+    .project-card.featured .project-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      height: 100%;
+    }
+
+    .project-card.featured .project-name {
+      font-size: 32px;
+    }
+
+    .project-card.featured .project-visual {
+      width: 140px;
+      height: 140px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.3s ease;
+    }
+
+    .project-card.featured:hover .project-visual {
+      border-color: rgba(240,235,225,0.15);
+    }
+
+    .project-visual-inner {
+      width: 60px;
+      height: 60px;
+      border: 1.5px solid var(--border);
+      transform: rotate(45deg);
+      transition: border-color 0.3s ease;
+    }
+
+    .project-card:hover .project-visual-inner {
+      border-color: rgba(240,235,225,0.15);
+    }
+
+    /* ─── BOTTOM BAND ─── */
+    .bottom-band {
+      border-top: 2px solid var(--border);
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .bottom-left {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 12px;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .ai-note {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-align: right;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .masthead { padding: 16px 24px; }
+      .hero { grid-template-columns: 1fr; padding: 48px 24px 32px; }
+      .hero-left { border-right: none; padding-right: 0; border-bottom: 1px solid var(--border); padding-bottom: 32px; margin-bottom: 32px; }
+      .hero-right { padding-left: 0; }
+      .section-head { padding: 20px 24px 16px; }
+      .projects-grid { grid-template-columns: 1fr; padding: 0 0 60px; }
+      .project-card.featured { grid-column: span 1; flex-direction: column; }
+      .project-card.featured .project-visual { display: none; }
+      .bottom-band { padding: 20px 24px; flex-direction: column; gap: 12px; align-items: flex-start; }
+      .ai-note { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOFI RAIN VIDEO BACKGROUND -->
+  <!-- 
+    To swap the video: replace the YouTube video ID in the src URL below.
+    Current video: "lofi rain" ambient — search YouTube for any lofi rain video,
+    grab the ID from the URL (e.g. youtube.com/watch?v=XXXXXXXXXXX) and
+    replace the ?playlist= value and the videoId value with that ID.
+  -->
+  <div id="video-bg">
+    <iframe
+      src="https://www.youtube.com/embed/Zj3v9C3egW0?autoplay=1&mute=1&loop=1&playlist=Zj3v9C3egW0&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1"
+      allow="autoplay; encrypted-media"
+      allowfullscreen
+      title="lofi rain background"
+    ></iframe>
+  </div>
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <span class="masthead-title">Portfolio</span>
+    <div class="masthead-rule"></div>
+    <span class="masthead-name">Your Name</span>
+    <div class="masthead-rule"></div>
+    <span class="masthead-year">2025</span>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-kicker">Selected Works</div>
+      <h1 class="hero-headline">Things I<br>built with<br><em>purpose.</em></h1>
+    </div>
+    <div class="hero-right">
+      <div class="hero-divider"></div>
+      <p class="hero-byline">A collection of projects built from the ground up — interfaces, systems, and experiments that solve real problems.</p>
+      <div style="margin-top: auto;">
+        <div class="hero-count">
+          <span id="project-count">8</span>
+          Projects
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION HEADER -->
+  <div class="section-head">
+    <span class="section-label">Projects</span>
+    <div class="section-rule"></div>
+    <span class="section-label">Open to explore</span>
+  </div>
+
+  <main class="projects-grid" id="projects"></main>
+
+  <script>
+    /*
+    ╔══════════════════════════════════════════════════════════════╗
+    ║                  HOW TO ADD YOUR PROJECTS                    ║
+    ╠══════════════════════════════════════════════════════════════╣
+    ║                                                              ║
+    ║  1. CHANGE THE NUMBER OF CARDS:                              ║
+    ║     Find the <span id="project-count">8</span> in the        ║
+    ║     hero section above and change 8 to however many          ║
+    ║     projects you have. Cards are generated automatically.    ║
+    ║                                                              ║
+    ║  2. FILL IN YOUR PROJECT DATA below in the PROJECTS array.  ║
+    ║     Each entry has:                                          ║
+    ║       name: "Your Project Title"                             ║
+    ║       url:  "https://your-project-url.com"                   ║
+    ║       tag:  "Web App"  (e.g. API, Mobile, Tool, Design...)   ║
+    ║                                                              ║
+    ║  3. The FIRST project always gets the wide featured card.    ║
+    ║     Put your best work there.                                ║
+    ║                                                              ║
+    ╚══════════════════════════════════════════════════════════════╝
+    */
+
+    const PROJECTS = [
+      { name: "Project Name", url: "#", tag: "Tag" },
+      { name: "Project Name", url: "#", tag: "Tag" },
+      { name: "Project Name", url: "#", tag: "Tag" },
+      { name: "Project Name", url: "#", tag: "Tag" },
+      { name: "Project Name", url: "#", tag: "Tag" },
+      { name: "Project Name", url: "#", tag: "Tag" },
+      { name: "Project Name", url: "#", tag: "Tag" },
+      { name: "Project Name", url: "#", tag: "Tag" },
+      { name: "Project Name", url: "#", tag: "Tag" },
+      { name: "Project Name", url: "#", tag: "Tag" },
+      { name: "Project Name", url: "#", tag: "Tag" },
+      { name: "Project Name", url: "#", tag: "Tag" },
+    ];
+
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+    function buildGrid() {
+      const countEl = document.getElementById('project-count');
+      const count = parseInt(countEl.textContent, 10) || 0;
+      const grid = document.getElementById('projects');
+      grid.innerHTML = '';
+
+      // Ensure PROJECTS array is long enough (fill with blanks if needed)
+      while (PROJECTS.length < count) {
+        PROJECTS.push({ name: "Project Name", url: "#", tag: "Tag" });
+      }
+
+      for (let i = 0; i < count; i++) {
+        const p = PROJECTS[i];
+        const isFeatured = i === 0;
+        const num = '№ ' + pad(i + 1);
+
+        const a = document.createElement('a');
+        a.className = 'project-card' + (isFeatured ? ' featured' : '');
+        a.href = p.url;
+        if (p.url !== '#') a.target = '_blank';
+
+        if (isFeatured) {
+          a.innerHTML = `
+            <div class="project-visual">
+              <div class="project-visual-inner"></div>
+            </div>
+            <div class="project-content">
+              <span class="project-number">${num}</span>
+              <span class="project-name">${p.name}</span>
+              <div class="project-meta">
+                <span class="project-tag">${p.tag}</span>
+                <span class="project-arrow">↗</span>
+              </div>
+            </div>`;
+        } else {
+          a.innerHTML = `
+            <span class="project-number">${num}</span>
+            <span class="project-name">${p.name}</span>
+            <div class="project-meta">
+              <span class="project-tag">${p.tag}</span>
+              <span class="project-arrow">↗</span>
+            </div>`;
+        }
+
+        grid.appendChild(a);
+      }
+    }
+
+    buildGrid();
+
+    // Re-build if the count element is edited directly in the DOM (dev convenience)
+    const observer = new MutationObserver(buildGrid);
+    observer.observe(document.getElementById('project-count'), { childList: true, characterData: true, subtree: true });
+  </script>
+
+  <!-- BOTTOM BAND -->
+  <footer class="bottom-band">
+    <span class="bottom-left">Building things that matter.</span>
+    <span class="ai-note">This homepage was made with AI.<br>The rest have been made by humans.</span>
+  </footer>
+
+</body>
+</html>
